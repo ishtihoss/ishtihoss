@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" width="960" height="368" role="img" aria-labelledby="t d">
+  <title id="t">Recent Shipped Models: TabNamer-75M and Tofazzol v3</title>
+  <desc id="d">Side-by-side architecture and benchmark comparison of TabNamer-75M (75.2M from-scratch asymmetric encoder-decoder in PorkiCoder 3.0) and Tofazzol v3 (1.7B executed search specialist in Shlexball 2.0).</desc>
+  <defs><style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+  </style></defs>
+  <!-- Left Card: TabNamer-75M -->
+  <rect x="1" y="1" width="471" height="366" rx="12" fill="#11161F" stroke="#253041" stroke-width="1"/>
+  <text class="mono" x="25" y="31" font-size="9.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">FROM-SCRATCH MODEL  ·  NOV 2026</text>
+  <rect x="254" y="17" width="195" height="21" rx="5" fill="#17253B" stroke="#26436C" stroke-width="1"/>
+  <text class="mono" x="351.5" y="31" font-size="9" font-weight="600" fill="#60A5FA" text-anchor="middle" letter-spacing="0.05em">PROPRIETARY · PORKICODER 3.0</text>
+  <text class="sans" x="25" y="58" font-size="20" font-weight="700" fill="#F1F5F9" letter-spacing="-0.02em">TabNamer-75M</text>
+  <text class="mono" x="449" y="57" font-size="11" font-weight="500" fill="#8B9BB0" text-anchor="end">75.22M · random init</text>
+  <text class="sans" x="25" y="78" font-size="11.5" fill="#CBD5E1">Asymmetric 10E/4D RoPE + SwiGLU · UL2 -&gt; SFT -&gt; SWA -&gt; Gentle DPO</text>
+  <line x1="25" y1="92" x2="449" y2="92" stroke="#1E2736"/>
+  <text class="mono" x="25" y="114" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">Active Transformer Body (under 77M parameter ceiling)</text><text class="sans" x="25" y="132" font-size="10.5" font-weight="600" fill="#F1F5F9">TabNamer-75M (10E/4D)</text>
+  <rect x="177" y="123" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="123" width="138" height="10" rx="3" fill="#60A5FA"/>
+  <text class="mono" x="341" y="132" font-size="10.5" font-weight="600" fill="#F1F5F9">61.1M (+38.6%)</text><text class="sans" x="25" y="150" font-size="10.5" fill="#8B9BB0">FLAN-T5-small (6E/6D)</text>
+  <rect x="177" y="141" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="141" width="100" height="10" rx="3" fill="#3B4B63"/>
+  <text class="mono" x="341" y="150" font-size="10.5" font-weight="500" fill="#8B9BB0">44.1M</text><text class="mono" x="25" y="175" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">Blind Position-Swapped Win % vs Fine-Tuned FLAN (cal-160)</text><text class="sans" x="25" y="193" font-size="10.5" font-weight="600" fill="#F1F5F9">User requests (n=80)</text>
+  <rect x="177" y="184" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="184" width="97" height="10" rx="3" fill="#60A5FA"/>
+  <text class="mono" x="341" y="193" font-size="10.5" font-weight="600" fill="#F1F5F9">62.8% (27-16)</text><text class="sans" x="25" y="211" font-size="10.5" font-weight="600" fill="#F1F5F9">All messages (n=160)</text>
+  <rect x="177" y="202" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="202" width="88" height="10" rx="3" fill="#60A5FA"/>
+  <text class="mono" x="341" y="211" font-size="10.5" font-weight="600" fill="#F1F5F9">57.3% (47-35)</text><line x1="254" y1="181" x2="254" y2="215" stroke="#334258" stroke-width="1" stroke-dasharray="2 2"/><text class="mono" x="25" y="236" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">ONNX Export Exact Token Parity vs PyTorch FP32 (cal-160)</text><text class="sans" x="25" y="254" font-size="10.5" font-weight="600" fill="#F1F5F9">Weight-only FP16 (wf16)</text>
+  <rect x="177" y="245" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="245" width="154" height="10" rx="3" fill="#34D399"/>
+  <text class="mono" x="341" y="254" font-size="10.5" font-weight="600" fill="#F1F5F9">160/160 (100%)</text><text class="sans" x="25" y="272" font-size="10.5" fill="#8B9BB0">Dynamic INT8 (SwiGLU)</text>
+  <rect x="177" y="263" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="177" y="263" width="142" height="10" rx="3" fill="#3B4B63"/>
+  <text class="mono" x="341" y="272" font-size="10.5" font-weight="500" fill="#8B9BB0">148/160 (92.5%)</text>
+  <line x1="25" y1="286" x2="449" y2="286" stroke="#1E2736"/>
+  <text class="mono" x="25" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">45.0 ms</text><text class="sans" x="25" y="327" font-size="10" fill="#8B9BB0">Apple Silicon p50</text><line x1="157" y1="296" x2="157" y2="330" stroke="#1E2736"/><text class="mono" x="169" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">172.8 MB</text><text class="sans" x="169" y="327" font-size="10" fill="#8B9BB0">-80 MB vs FLAN-T5</text><line x1="301" y1="296" x2="301" y2="330" stroke="#1E2736"/><text class="mono" x="313" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">4-in-1 pass</text><text class="sans" x="313" y="327" font-size="10" fill="#8B9BB0">title · intent · 576d</text>
+  <line x1="25" y1="339" x2="449" y2="339" stroke="#1E2736"/>
+  <text class="mono" x="25" y="355" font-size="9.5" fill="#607086">Open-weight predecessor: porkr/porkicoder-tab-namer-77m (HF)</text>
+  <!-- Right Card: Tofazzol v3 -->
+  <rect x="489" y="1" width="470" height="366" rx="12" fill="#11161F" stroke="#253041" stroke-width="1"/>
+  <text class="mono" x="513" y="31" font-size="9.5" font-weight="600" fill="#34D399" letter-spacing="0.06em">SEMANTIC SEARCH PLANNER  ·  NOV 2026</text>
+  <rect x="747" y="17" width="189" height="21" rx="5" fill="#112924" stroke="#1D4D40" stroke-width="1"/>
+  <text class="mono" x="841.5" y="31" font-size="9" font-weight="600" fill="#34D399" text-anchor="middle" letter-spacing="0.05em">PROPRIETARY · SHLEXBALL 2.0</text>
+  <text class="sans" x="513" y="58" font-size="20" font-weight="700" fill="#F1F5F9" letter-spacing="-0.02em">Tofazzol v3</text>
+  <text class="mono" x="936" y="57" font-size="11" font-weight="500" fill="#8B9BB0" text-anchor="end">1.7B · Qwen3-1.7B SFT</text>
+  <text class="sans" x="513" y="78" font-size="11.5" fill="#CBD5E1">Zero-shot local planner for files &amp; Outlook · scored by real execution</text>
+  <line x1="513" y1="92" x2="936" y2="92" stroke="#1E2736"/>
+  <text class="mono" x="513" y="114" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">Findbench 3.1 File, Doc &amp; Media Executed Pass Rate (746)</text><text class="sans" x="513" y="132" font-size="10.5" font-weight="600" fill="#F1F5F9">Tofazzol v3 (0-shot Mac)</text>
+  <rect x="665" y="123" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="123" width="152" height="10" rx="3" fill="#34D399"/>
+  <text class="mono" x="829" y="132" font-size="10.5" font-weight="600" fill="#F1F5F9">98.5% (735/746)</text><text class="sans" x="513" y="150" font-size="10.5" fill="#8B9BB0">Gemma 4 31B (30-shot)</text>
+  <rect x="665" y="141" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="141" width="151" height="10" rx="3" fill="#3B4B63"/>
+  <text class="mono" x="829" y="150" font-size="10.5" font-weight="500" fill="#8B9BB0">98.3% (733/746)</text><text class="sans" x="513" y="168" font-size="10.5" fill="#8B9BB0">Gemini 3.8 Flash (30-shot)</text>
+  <rect x="665" y="159" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="159" width="151" height="10" rx="3" fill="#3B4B63"/>
+  <text class="mono" x="829" y="168" font-size="10.5" font-weight="500" fill="#8B9BB0">98.0% (731/746)</text><text class="mono" x="513" y="191" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">Outlook Mail Executed Retrieval (v3 vs Open-Weight v2.1)</text><text class="sans" x="513" y="209" font-size="10.5" font-weight="600" fill="#F1F5F9">Tofazzol v3 (240 synth)</text>
+  <rect x="665" y="200" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="200" width="150" height="10" rx="3" fill="#34D399"/>
+  <text class="mono" x="829" y="209" font-size="10.5" font-weight="600" fill="#F1F5F9">97.1% (233/240)</text><text class="sans" x="513" y="227" font-size="10.5" fill="#8B9BB0">Tofazzol v2.1 (240 synth)</text>
+  <rect x="665" y="218" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="218" width="139" height="10" rx="3" fill="#3B4B63"/>
+  <text class="mono" x="829" y="227" font-size="10.5" font-weight="500" fill="#8B9BB0">90.4% (217/240)</text><text class="mono" x="513" y="250" font-size="10" font-weight="600" fill="#8B9BB0" letter-spacing="0.03em">Real Mailbox &amp; End-to-End Real-World Suites (Tofazzol v3)</text><text class="sans" x="513" y="268" font-size="10.5" font-weight="600" fill="#F1F5F9">Held-back real Outlook</text>
+  <rect x="665" y="259" width="154" height="10" rx="3" fill="#1A2332"/>
+  <rect x="665" y="259" width="151" height="10" rx="3" fill="#60A5FA"/>
+  <text class="mono" x="829" y="268" font-size="10.5" font-weight="600" fill="#F1F5F9">98/100 exact</text>
+  <line x1="513" y1="286" x2="936" y2="286" stroke="#1E2736"/>
+  <text class="mono" x="513" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">968 / 986</text><text class="sans" x="513" y="327" font-size="10" fill="#8B9BB0">98.2% Findbench 3.1</text><line x1="645" y1="296" x2="645" y2="330" stroke="#1E2736"/><text class="mono" x="657" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">49 / 50</text><text class="sans" x="657" y="327" font-size="10" fill="#8B9BB0">98.0% E2E real-world</text><line x1="789" y1="296" x2="789" y2="330" stroke="#1E2736"/><text class="mono" x="801" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">~0.43 s</text><text class="sans" x="801" y="327" font-size="10" fill="#8B9BB0">Local MLX latency</text>
+  <line x1="513" y1="339" x2="936" y2="339" stroke="#1E2736"/>
+  <text class="mono" x="513" y="355" font-size="9.5" fill="#607086">Open-weight predecessor: porkr/Tofazzol-v2.1-1.5B (Apache 2.0)</text>
+</svg>

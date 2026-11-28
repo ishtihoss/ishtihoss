@@ -1,315 +1,434 @@
 #!/usr/bin/env node
-// Generates the static profile README graphics (assets/*.svg).
-// All display text is outlined to paths so the typography renders identically
-// everywhere (GitHub serves README SVGs through <img>, which cannot load web fonts).
+// Generates the static profile README graphics (assets/*.svg) in both dark and
+// light editorial palettes for GitHub <picture> color-scheme switching.
 //
-//   npm run build            → node tools/build-assets.mjs → assets/*.svg
-//
-// Fonts (SIL Open Font License) live in tools/fonts/:
-//   Michroma        — wide geometric display face (Eurostile-Extended lineage)
-//   Share Tech Mono — readouts, labels, body copy
-//
-// The live telemetry panel is built separately by tools/build-telemetry.mjs
-// inside .github/workflows/profile-graphics.yml.
+//   npm run build -> node tools/build-assets.mjs -> assets/*.svg
 
 import path from "node:path";
-import {
-  C, F, GLOW, HEAD, T, bracket, chamfer, fitSize, here, hexPatternDef, hexPoints, mulberry32, scanlinesDef, textWidth, writeSvg,
-} from "./lib.mjs";
+import { THEMES, badge, baseStyle, dotGridDef, esc, head, here, txt, writeSvg } from "./lib.mjs";
 
 const OUT_DIR = process.env.OUT_DIR || path.join(here, "..", "assets");
 
-// ================================================================ HERO
-function hero() {
-  const W = 960, H = 300;
-  const rnd = mulberry32(20260815);
-  const P = { x: 24, y: 24, w: 912, h: 252 };
-  const cx = 816, cy = 150; // relay ring
-
-  // Star field
-  let stars = "";
-  for (let i = 0; i < 90; i++) {
-    const x = (rnd() * W).toFixed(1);
-    const y = (rnd() * H).toFixed(1);
-    const r = (0.5 + rnd() * 0.9).toFixed(2);
-    const o = (0.25 + rnd() * 0.6).toFixed(2);
-    const twinkle = rnd() < 0.3;
-    const dur = (2.5 + rnd() * 4).toFixed(1);
-    const beg = (rnd() * 4).toFixed(1);
-    stars += `<circle cx="${x}" cy="${y}" r="${r}" fill="#CFE3FF" opacity="${o}">${
-      twinkle ? `<animate attributeName="opacity" values="${o};0.08;${o}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>` : ""
-    }</circle>`;
-  }
-
-  // Left segmented meter
-  let meter = "";
-  for (let i = 0; i < 12; i++) {
-    const y = 64 + i * 15;
-    const lit = i < 9;
-    meter += `<rect x="44" y="${y}" width="4" height="11" fill="${lit ? C.amber : C.amberDim}" opacity="${lit ? 1 : 0.55}"/>`;
-  }
-
-  const NAME = "ISHTIAQUE HOSSAIN";
-  const nameSize = fitSize("display", NAME, 620, 36, 0.05);
-
-  // Ring ticks
-  let ticks = "";
-  for (let i = 0; i < 36; i++) {
-    const a = (Math.PI * 2 * i) / 36;
-    const major = i % 6 === 0;
-    const r1 = major ? 60 : 63, r2 = 67;
-    ticks += `<line x1="${(cx + r1 * Math.cos(a)).toFixed(2)}" y1="${(cy + r1 * Math.sin(a)).toFixed(2)}" x2="${(cx + r2 * Math.cos(a)).toFixed(2)}" y2="${(cy + r2 * Math.sin(a)).toFixed(2)}" stroke="${major ? C.amber : C.edge2}" stroke-width="${major ? 1.5 : 1}"/>`;
-  }
-
-  // Readout cells
+// ================================================================ MASTHEAD
+function hero(C) {
+  const W = 960, H = 244;
   const cells = [
-    { k: "STATUS", v: "ONLINE", color: C.cyan, dot: true },
-    { k: "LOCATION", v: "49.28°N  123.12°W", color: C.soft },
-    { k: "UPLINK", v: "ISHTI.DEV", color: C.amber },
-    { k: "LATEST", v: "TAB NAMER  ·  77M ON HUGGING FACE", color: C.soft },
+    {
+      k: "PROPRIETARY MODELS",
+      v: "TabNamer-75M · Tofazzol v3",
+      s: "75.2M scratch · 1.7B local",
+    },
+    {
+      k: "OPEN WEIGHTS (HF)",
+      v: "Tofazzol-v2.1 · Tab-Namer-77M",
+      s: "1.5B Apache 2.0 · 77M SFT",
+    },
+    {
+      k: "EMPIRICAL RESEARCH",
+      v: "17+ Published Studies",
+      s: "Sealed reserves · swap evals",
+    },
+    {
+      k: "SYSTEMS & UPSTREAM",
+      v: "Apple MLX · Local GB10 Lab",
+      s: "ONNX wf16 · Rust · Triton",
+    },
   ];
-  let readouts = "";
-  let rx = 64;
-  const ky = 224, vy = 243;
+
+  const colX = [32, 260, 488, 716];
+  let strip = "";
   cells.forEach((c, i) => {
-    if (i > 0) readouts += `<line x1="${rx - 14}" y1="${ky - 10}" x2="${rx - 14}" y2="${vy + 3}" stroke="${C.edge2}"/>`;
-    readouts += T("mono", c.k, rx, ky, 9, { ls: 0.28, fill: C.dim });
-    let vx = rx;
-    if (c.dot) {
-      readouts += `<circle cx="${rx + 4}" cy="${vy - 4}" r="3" fill="${C.cyan}" filter="url(#glow)"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>`;
-      vx = rx + 14;
+    const x = colX[i];
+    if (i > 0) {
+      strip += `<line x1="${x - 14}" y1="170" x2="${x - 14}" y2="224" stroke="${C.divider}" stroke-width="1"/>`;
     }
-    readouts += T("mono", c.v, vx, vy, 12.5, { ls: 0.08, fill: c.color });
-    const w = Math.max(textWidth(F.mono, c.k, 9, 0.28), textWidth(F.mono, c.v, 12.5, 0.08) + (c.dot ? 14 : 0));
-    rx += w + 30;
+    strip += txt(c.k, x, 180, 9.5, { mono: true, weight: 600, fill: C.muted, ls: "0.06em" });
+    strip += txt(c.v, x, 201, 12.5, { weight: 600, fill: C.ink, ls: "-0.01em" });
+    strip += txt(c.s, x, 219, 10, { mono: true, fill: C.dim });
   });
 
-  const nameGlow = T("display", NAME, 64, 126, nameSize, { ls: 0.05, fill: C.amber, attrs: `opacity="0.55" filter="url(#glow)"` });
-  const nameMain = T("display", NAME, 64, 126, nameSize, { ls: 0.05, fill: C.amberHi });
-
-  return `${HEAD(W, H, "Ishtiaque Hossain", "AI engineer and ML researcher in Vancouver. Trains small models and ships the products around them. Maker of fine Porcine Software. Status: online. Uplink: ishti.dev. Latest: Tab Namer 77M on Hugging Face.")}
+  return `${head(
+    W,
+    H,
+    "MD Ishtiaque Hossain — Applied AI Researcher and ML Systems Engineer",
+    "Designs, pretrains, and post-trains compact neural specialists (6.9M to 1.7B parameters) from scratch and open weights, evaluated on leak-firewalled executed benchmarks and deployed on-device in production software."
+  )}
   <defs>
-    <radialGradient id="g-amber" cx="0.18" cy="1" r="0.75"><stop offset="0" stop-color="${C.amber}" stop-opacity="0.16"/><stop offset="1" stop-color="${C.amber}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g-cyan" cx="0.92" cy="0" r="0.6"><stop offset="0" stop-color="${C.cyan}" stop-opacity="0.14"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="g-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.panel2}"/><stop offset="0.55" stop-color="${C.panel}"/><stop offset="1" stop-color="#070D18"/></linearGradient>
-    <linearGradient id="g-sweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.amber}" stop-opacity="0"/><stop offset="0.85" stop-color="${C.amber}" stop-opacity="0.10"/><stop offset="1" stop-color="${C.amberHi}" stop-opacity="0.35"/></linearGradient>
-    <linearGradient id="g-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.amber}" stop-opacity="0"/><stop offset="0.15" stop-color="${C.amber}"/><stop offset="0.85" stop-color="${C.amber}"/><stop offset="1" stop-color="${C.amber}" stop-opacity="0"/></linearGradient>
-    ${hexPatternDef("hex", 15, 0.06)}
-    ${scanlinesDef("scan", 0.06)}
-    ${GLOW}
-    <clipPath id="clip-panel"><polygon points="${chamfer(P.x, P.y, P.w, P.h, { tl: 24, tr: 8, br: 24, bl: 8 })}"/></clipPath>
+    ${baseStyle()}
+    ${dotGridDef("dots", C.gridDot, 16, 0.9, 0.55)}
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${C.blue}"/>
+      <stop offset="55%" stop-color="${C.emerald}"/>
+      <stop offset="100%" stop-color="${C.blue}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dots-fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="dots-mask">
+      <rect x="620" y="2" width="338" height="154" fill="url(#dots-fade)"/>
+    </mask>
   </defs>
 
-  <!-- deep space -->
-  <rect width="${W}" height="${H}" fill="${C.space}"/>
-  <rect width="${W}" height="${H}" fill="url(#hex)"/>
-  <g>${stars}</g>
-  <rect width="${W}" height="${H}" fill="url(#g-amber)"/>
-  <rect width="${W}" height="${H}" fill="url(#g-cyan)"/>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="${C.card}" stroke="${C.border}" stroke-width="1"/>
+  <rect x="620" y="2" width="338" height="154" rx="11" fill="url(#dots)" mask="url(#dots-mask)"/>
+  <path d="M 28 1.5 H 380" stroke="url(#accent-line)" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- main panel -->
-  <polygon points="${chamfer(P.x, P.y, P.w, P.h, { tl: 24, tr: 8, br: 24, bl: 8 })}" fill="url(#g-panel)" fill-opacity="0.9" stroke="${C.edge2}"/>
-  <g clip-path="url(#clip-panel)">
-    <rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="url(#hex)" opacity="0.5"/>
-    <!-- holo scan sweep -->
-    <rect x="${P.x}" y="-90" width="${P.w}" height="90" fill="url(#g-sweep)">
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 ${H + 90}" dur="7s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="url(#scan)"/>
-  </g>
-  <!-- amber edge highlights -->
-  <path d="M${P.x + 24} ${P.y} H${P.x + 300}" stroke="url(#g-edge)" stroke-width="2"/>
-  <path d="M${P.x + P.w - 24} ${P.y + P.h} H${P.x + P.w - 300}" stroke="url(#g-edge)" stroke-width="2"/>
-  <!-- corner brackets -->
-  ${bracket(14, 14, 20, 1, 1)}
-  ${bracket(946, 14, 20, -1, 1)}
-  ${bracket(14, 286, 20, 1, -1)}
-  ${bracket(946, 286, 20, -1, -1)}
+  <!-- Eyebrow -->
+  <circle cx="37" cy="34" r="3.5" fill="${C.emerald}"/>
+  ${txt("APPLIED AI RESEARCH  ·  POST-TRAINING & ON-DEVICE INFERENCE", 48, 38, 10.5, {
+    mono: true,
+    weight: 600,
+    fill: C.blue,
+    ls: "0.07em",
+  })}
+  ${txt("VANCOUVER, BC  ·  ISHTI.DEV", W - 32, 38, 10.5, {
+    mono: true,
+    weight: 500,
+    fill: C.muted,
+    anchor: "end",
+    ls: "0.05em",
+  })}
 
-  <!-- top-right micro label -->
-  <rect x="${P.x + P.w - 22 - 4}" y="41" width="4" height="4" fill="${C.amber}"/>
-  ${T("mono", "PORCINE SOFTWARE  //  OPS", P.x + P.w - 34, 46, 9.5, { ls: 0.22, anchor: "end", fill: C.dim })}
+  <!-- Name -->
+  ${txt("MD Ishtiaque Hossain", 32, 82, 31, { weight: 700, fill: C.ink, ls: "-0.025em" })}
 
-  <!-- left meter + copy -->
-  ${meter}
-  <path d="M64 70 L70 76 L64 82 Z" fill="${C.amber}"/>
-  ${T("mono", "DOSSIER  //  ISHTIHOSS  //  CLEARANCE: PUBLIC", 78, 79.5, 10.5, { ls: 0.22, fill: C.amber })}
-  ${nameGlow}
-  ${nameMain}
-  ${T("mono", "AI ENGINEER  ·  ML RESEARCHER  ·  VANCOUVER", 64, 158, 15, { ls: 0.2, fill: C.soft })}
-  ${T("mono", "Trains small models, ships the products around them.  Maker of fine Porcine Software.", 64, 186, 13, { ls: 0.02, fill: C.muted })}
+  <!-- Thesis -->
+  ${txt(
+    "Designs, pretrains, and post-trains compact neural specialists (6.9M–1.7B) from scratch and open weights —",
+    32,
+    113,
+    14,
+    { weight: 400, fill: C.secondary }
+  )}
+  ${txt(
+    "evaluated on leak-firewalled, execution-grounded benchmarks and shipped end-to-end in local production software.",
+    32,
+    134,
+    14,
+    { weight: 400, fill: C.secondary }
+  )}
 
-  <!-- readouts -->
-  <path d="M64 206 H700" stroke="${C.edge}"/>
-  ${readouts}
-
-  <!-- relay ring -->
-  <g>
-    <circle cx="${cx}" cy="${cy}" r="98" fill="none" stroke="${C.edge2}"/>
-    <circle cx="${cx}" cy="${cy}" r="98" fill="${C.panel}" fill-opacity="0.35"/>
-    <g>
-      <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="48s" repeatCount="indefinite"/>
-      <circle cx="${cx}" cy="${cy}" r="88" fill="none" stroke="${C.amber}" stroke-width="2" stroke-dasharray="3 9" opacity="0.85"/>
-      <circle cx="${cx + 88}" cy="${cy}" r="3.2" fill="${C.cyan}" filter="url(#glow)"/>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="rotate" from="360 ${cx} ${cy}" to="0 ${cx} ${cy}" dur="22s" repeatCount="indefinite"/>
-      <circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="${C.cyan}" stroke-width="1.5" stroke-dasharray="48 190.7" opacity="0.9"/>
-      <circle cx="${cx}" cy="${cy - 76}" r="2.4" fill="${C.amber}"/>
-    </g>
-    ${ticks}
-    <circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${C.amber}" stroke-width="1.25" opacity="0.9"/>
-    <polygon points="${hexPoints(cx, cy, 42, true)}" fill="${C.panel2}" stroke="${C.edge2}"/>
-    <polygon points="${hexPoints(cx, cy, 36, true)}" fill="none" stroke="${C.amber}" stroke-opacity="0.35"/>
-    ${T("display", "IH", cx, cy + 10, 26, { ls: 0.08, anchor: "middle", fill: C.amber, attrs: `opacity="0.5" filter="url(#glow)"` })}
-    ${T("display", "IH", cx, cy + 10, 26, { ls: 0.08, anchor: "middle", fill: C.amberHi })}
-    ${T("mono", "CORE  ·  NOMINAL", cx, 266, 9, { ls: 0.28, anchor: "middle", fill: C.dim })}
-  </g>
+  <line x1="32" y1="156" x2="${W - 32}" y2="156" stroke="${C.divider}" stroke-width="1"/>
+  ${strip}
 </svg>`;
 }
 
-// ================================================================ SECTION BAR
-function section(index, title, sub) {
-  const W = 960, H = 44;
-  const tabW = 66;
-  const titleX = tabW + 22;
-  const titleSize = 14;
-  const titleW = textWidth(F.display, title, titleSize, 0.16);
-  const subW = textWidth(F.mono, sub, 9.5, 0.24);
-  const lineX1 = titleX + titleW + 22;
-  const nodeX = 940 - subW - 26;
-  return `${HEAD(W, H, `${index} · ${title}`, sub)}
-  <defs>${hexPatternDef("hex", 12, 0.05)}${scanlinesDef("scan", 0.05)}</defs>
-  <polygon points="${chamfer(0.5, 0.5, W - 1, H - 1, { tl: 12, br: 12 })}" fill="${C.panel}" stroke="${C.edge2}"/>
-  <polygon points="${chamfer(0.5, 0.5, W - 1, H - 1, { tl: 12, br: 12 })}" fill="url(#hex)"/>
-  <polygon points="${chamfer(0.5, 0.5, W - 1, H - 1, { tl: 12, br: 12 })}" fill="url(#scan)"/>
-  <polygon points="${chamfer(0.5, 0.5, tabW, H - 1, { tl: 12, br: 10 })}" fill="${C.amber}"/>
-  ${T("display", index, tabW / 2 + 1, 28, 15, { ls: 0.08, anchor: "middle", fill: C.panel })}
-  <path d="M${tabW + 8} 8 V36" stroke="${C.amber}" stroke-width="1.5" opacity="0.7"/>
-  ${T("display", title, titleX, 28, titleSize, { ls: 0.16, fill: C.amber })}
-  <path d="M${lineX1} 22 H${nodeX - 12}" stroke="${C.edge2}"/>
-  <polygon points="${nodeX},17 ${nodeX + 5},22 ${nodeX},27 ${nodeX - 5},22" fill="${C.amber}"/>
-  ${T("mono", sub, 940, 25.5, 9.5, { ls: 0.24, anchor: "end", fill: C.muted })}
-  <path d="M${W - 24} 1 H${W - 140}" stroke="${C.amber}" stroke-width="2" opacity="0.6"/>
-</svg>`;
+// ================================================================ MODELS OVERVIEW
+function barRow(x, y, label, valText, pct, maxBarW, { track, fill, ink, muted, highlight = false }) {
+  const labelW = 152;
+  const barX = x + labelW;
+  const barW = Math.max(4, Math.round((pct / 100) * maxBarW));
+  return `${txt(label, x, y + 9, 10.5, { weight: highlight ? 600 : 400, fill: highlight ? ink : muted })}
+  <rect x="${barX}" y="${y}" width="${maxBarW}" height="10" rx="3" fill="${track}"/>
+  <rect x="${barX}" y="${y}" width="${barW}" height="10" rx="3" fill="${fill}"/>
+  ${txt(valText, barX + maxBarW + 10, y + 9, 10.5, {
+    mono: true,
+    weight: highlight ? 600 : 500,
+    fill: highlight ? ink : muted,
+  })}`;
 }
 
-// ================================================================ FRAMED PANEL (shared chrome)
-function panelChrome(W, H, hexOpacity = 0.045) {
-  const pts = chamfer(0.5, 0.5, W - 1, H - 1, { tl: 16, tr: 6, br: 16, bl: 6 });
-  return `<defs>${hexPatternDef("hex", 14, hexOpacity)}${scanlinesDef("scan", 0.05)}${GLOW}</defs>
-  <polygon points="${pts}" fill="${C.panel}" stroke="${C.edge2}"/>
-  <polygon points="${pts}" fill="url(#hex)"/>
-  <polygon points="${pts}" fill="url(#scan)"/>
-  <path d="M16 1 H220" stroke="${C.amber}" stroke-width="2" opacity="0.7"/>
-  <path d="M${W - 16} ${H - 1} H${W - 220}" stroke="${C.amber}" stroke-width="2" opacity="0.7"/>`;
-}
+function modelsOverview(C) {
+  const W = 960, H = 368;
+  const cardW = 472;
+  const gap = 16;
+  const L = 1;
+  const R = L + cardW + gap; // 489
+  const pad = 24;
+  const maxBarW = 154;
 
-// ================================================================ RESEARCH PANEL (Tab Namer)
-function research() {
-  const W = 960, H = 172;
-  const stats = [
-    { n: "77M", k: "PARAMETERS", s: "SHIPPED  ·  FLAN-T5-SMALL LINE" },
-    { n: "+4.17", k: "VS GOOGLE BASE", s: "BLINDED JUDGE  ·  N = 500" },
-    { n: "7.59", k: "HOLDOUT MEAN", s: "TWO FRESH 1,000-TASK SETS" },
-    { n: "HF", k: "OPEN WEIGHTS", s: "PORKR / PORKICODER-TAB-NAMER-77M" },
-  ];
-  const colW = (W - 56) / stats.length;
-  let body = "";
-  stats.forEach((s, i) => {
-    const x = 28 + i * colW;
-    if (i > 0) body += `<path d="M${x - 14} 58 V${H - 40}" stroke="${C.edge}"/>`;
-    const nSize = fitSize("display", s.n, colW - 40, 30, 0.02);
-    body += T("display", s.n, x, 92, nSize, { ls: 0.02, fill: C.amber, attrs: `opacity="0.5" filter="url(#glow)"` });
-    body += T("display", s.n, x, 92, nSize, { ls: 0.02, fill: C.amberHi });
-    body += T("mono", s.k, x + 1, 112, 9.5, { ls: 0.26, fill: C.soft });
-    body += T("mono", s.s, x + 1, 128, 8.5, { ls: 0.14, fill: C.dim });
+  // Left card: TabNamer-75M
+  const lx = L + pad;
+  const lEnd = L + cardW - pad;
+
+  let leftBars = "";
+  leftBars += txt("Active Transformer Body (under 77M parameter ceiling)", lx, 114, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
   });
-  return `${HEAD(W, H, "Tab Namer research readout", "Tab Namer 77M: local titles for PorkiCoder tabs. Fine-tuned FLAN-T5-small. Average 7.28 versus Google 3.12 on 500 tasks. Holdout means 7.59 and 7.55. Weights on Hugging Face.")}
-  ${panelChrome(W, H)}
-  <rect x="28" y="24" width="4" height="12" fill="${C.amber}"/>
-  ${T("display", "TAB NAMER", 40, 34, 10.5, { ls: 0.14, fill: C.amber })}
-  ${T("mono", "//  LOCAL TITLE MODEL FOR PORKICODER TERMINAL TABS", 40 + textWidth(F.display, "TAB NAMER", 10.5, 0.14) + 12, 34, 9.5, { ls: 0.2, fill: C.muted })}
-  ${T("mono", "PREREGISTERED  ·  SEALED  ·  REPRODUCIBLE", W - 28, 34, 9, { ls: 0.24, anchor: "end", fill: C.dim })}
-  <path d="M28 46 H${W - 28}" stroke="${C.edge}"/>
-  ${body}
-  <path d="M28 ${H - 26} H${W - 28}" stroke="${C.edge}"/>
-  <circle cx="${W - 34}" cy="${H - 14}" r="2.5" fill="${C.cyan}" filter="url(#glow)"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
-  ${T("mono", "CAMPAIGN ACTIVE", W - 44, H - 11, 8.5, { ls: 0.24, anchor: "end", fill: C.dim })}
-  ${T("mono", "WEIGHTS: HUGGINGFACE.CO/PORKR/PORKICODER-TAB-NAMER-77M", 28, H - 11, 8.5, { ls: 0.2, fill: C.dim })}
+  leftBars += barRow(lx, 123, "TabNamer-75M (10E/4D)", "61.1M (+38.6%)", (61.07 / 68) * 100, maxBarW, {
+    track: C.barTrack,
+    fill: C.blue,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  leftBars += barRow(lx, 141, "FLAN-T5-small (6E/6D)", "44.1M", (44.06 / 68) * 100, maxBarW, {
+    track: C.barTrack,
+    fill: C.barMuted,
+    ink: C.ink,
+    muted: C.muted,
+  });
+
+  leftBars += txt("Blind Position-Swapped Win % vs Fine-Tuned FLAN (cal-160)", lx, 175, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
+  });
+  leftBars += barRow(lx, 184, "User requests (n=80)", "62.8% (27-16)", 62.8, maxBarW, {
+    track: C.barTrack,
+    fill: C.blue,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  leftBars += barRow(lx, 202, "All messages (n=160)", "57.3% (47-35)", 57.3, maxBarW, {
+    track: C.barTrack,
+    fill: C.blue,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  // 50% parity marker on blind H2H bars
+  const fiftyX = lx + 152 + Math.round(0.5 * maxBarW);
+  leftBars += `<line x1="${fiftyX}" y1="181" x2="${fiftyX}" y2="215" stroke="${C.borderStrong}" stroke-width="1" stroke-dasharray="2 2"/>`;
+
+  leftBars += txt("ONNX Export Exact Token Parity vs PyTorch FP32 (cal-160)", lx, 236, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
+  });
+  leftBars += barRow(lx, 245, "Weight-only FP16 (wf16)", "160/160 (100%)", 100, maxBarW, {
+    track: C.barTrack,
+    fill: C.emerald,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  leftBars += barRow(lx, 263, "Dynamic INT8 (SwiGLU)", "148/160 (92.5%)", 92.5, maxBarW, {
+    track: C.barTrack,
+    fill: C.barMuted,
+    ink: C.ink,
+    muted: C.muted,
+  });
+
+  const lStats = [
+    { v: "45.0 ms", l: "Apple Silicon p50" },
+    { v: "172.8 MB", l: "-80 MB vs FLAN-T5" },
+    { v: "4-in-1 pass", l: "title · intent · 576d" },
+  ];
+  let leftFoot = "";
+  lStats.forEach((s, i) => {
+    const sx = lx + i * 144;
+    if (i > 0) leftFoot += `<line x1="${sx - 12}" y1="296" x2="${sx - 12}" y2="330" stroke="${C.divider}"/>`;
+    leftFoot += txt(s.v, sx, 311, 13.5, { mono: true, weight: 700, fill: C.ink });
+    leftFoot += txt(s.l, sx, 327, 10, { fill: C.muted });
+  });
+
+  // Right card: Tofazzol v3
+  const rx = R + pad;
+  const rEnd = R + cardW - pad;
+
+  let rightBars = "";
+  rightBars += txt("Findbench 3.1 File, Doc & Media Executed Pass Rate (746)", rx, 114, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
+  });
+  rightBars += barRow(rx, 123, "Tofazzol v3 (0-shot Mac)", "98.5% (735/746)", 98.5, maxBarW, {
+    track: C.barTrack,
+    fill: C.emerald,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  rightBars += barRow(rx, 141, "Gemma 4 31B (30-shot)", "98.3% (733/746)", 98.3, maxBarW, {
+    track: C.barTrack,
+    fill: C.barMuted,
+    ink: C.ink,
+    muted: C.muted,
+  });
+  rightBars += barRow(rx, 159, "Gemini 3.8 Flash (30-shot)", "98.0% (731/746)", 98.0, maxBarW, {
+    track: C.barTrack,
+    fill: C.barMuted,
+    ink: C.ink,
+    muted: C.muted,
+  });
+
+  rightBars += txt("Outlook Mail Executed Retrieval (v3 vs Open-Weight v2.1)", rx, 191, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
+  });
+  rightBars += barRow(rx, 200, "Tofazzol v3 (240 synth)", "97.1% (233/240)", 97.1, maxBarW, {
+    track: C.barTrack,
+    fill: C.emerald,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+  rightBars += barRow(rx, 218, "Tofazzol v2.1 (240 synth)", "90.4% (217/240)", 90.4, maxBarW, {
+    track: C.barTrack,
+    fill: C.barMuted,
+    ink: C.ink,
+    muted: C.muted,
+  });
+
+  rightBars += txt("Real Mailbox & End-to-End Real-World Suites (Tofazzol v3)", rx, 250, 10, {
+    mono: true,
+    weight: 600,
+    fill: C.muted,
+    ls: "0.03em",
+  });
+  rightBars += barRow(rx, 259, "Held-back real Outlook", "98/100 exact", 98.0, maxBarW, {
+    track: C.barTrack,
+    fill: C.blue,
+    ink: C.ink,
+    muted: C.muted,
+    highlight: true,
+  });
+
+  const rStats = [
+    { v: "968 / 986", l: "98.2% Findbench 3.1" },
+    { v: "49 / 50", l: "98.0% E2E real-world" },
+    { v: "~0.43 s", l: "Local MLX latency" },
+  ];
+  let rightFoot = "";
+  rStats.forEach((s, i) => {
+    const sx = rx + i * 144;
+    if (i > 0) rightFoot += `<line x1="${sx - 12}" y1="296" x2="${sx - 12}" y2="330" stroke="${C.divider}"/>`;
+    rightFoot += txt(s.v, sx, 311, 13.5, { mono: true, weight: 700, fill: C.ink });
+    rightFoot += txt(s.l, sx, 327, 10, { fill: C.muted });
+  });
+
+  return `${head(
+    W,
+    H,
+    "Recent Shipped Models: TabNamer-75M and Tofazzol v3",
+    "Side-by-side architecture and benchmark comparison of TabNamer-75M (75.2M from-scratch asymmetric encoder-decoder in PorkiCoder 3.0) and Tofazzol v3 (1.7B executed search specialist in Shlexball 2.0)."
+  )}
+  <defs>${baseStyle()}</defs>
+
+  <!-- Left Card: TabNamer-75M -->
+  <rect x="${L}" y="1" width="${cardW - 1}" height="${H - 2}" rx="12" fill="${C.card}" stroke="${C.border}" stroke-width="1"/>
+  ${txt("FROM-SCRATCH MODEL  ·  NOV 2026", lx, 31, 9.5, { mono: true, weight: 600, fill: C.blue, ls: "0.06em" })}
+  ${badge("PROPRIETARY · PORKICODER 3.0", lEnd, 27.5, { bg: C.blueSoft, border: C.blueBorder, fg: C.blue })}
+  ${txt("TabNamer-75M", lx, 58, 20, { weight: 700, fill: C.ink, ls: "-0.02em" })}
+  ${txt("75.22M · random init", lEnd, 57, 11, { mono: true, weight: 500, fill: C.muted, anchor: "end" })}
+  ${txt("Asymmetric 10E/4D RoPE + SwiGLU · UL2 -> SFT -> SWA -> Gentle DPO", lx, 78, 11.5, { fill: C.secondary })}
+  <line x1="${lx}" y1="92" x2="${lEnd}" y2="92" stroke="${C.divider}"/>
+  ${leftBars}
+  <line x1="${lx}" y1="286" x2="${lEnd}" y2="286" stroke="${C.divider}"/>
+  ${leftFoot}
+  <line x1="${lx}" y1="339" x2="${lEnd}" y2="339" stroke="${C.divider}"/>
+  ${txt("Open-weight predecessor: porkr/porkicoder-tab-namer-77m (HF)", lx, 355, 9.5, { mono: true, fill: C.dim })}
+
+  <!-- Right Card: Tofazzol v3 -->
+  <rect x="${R}" y="1" width="${cardW - 2}" height="${H - 2}" rx="12" fill="${C.card}" stroke="${C.border}" stroke-width="1"/>
+  ${txt("SEMANTIC SEARCH PLANNER  ·  NOV 2026", rx, 31, 9.5, { mono: true, weight: 600, fill: C.emerald, ls: "0.06em" })}
+  ${badge("PROPRIETARY · SHLEXBALL 2.0", rEnd - 1, 27.5, { bg: C.emeraldSoft, border: C.emeraldBorder, fg: C.emerald })}
+  ${txt("Tofazzol v3", rx, 58, 20, { weight: 700, fill: C.ink, ls: "-0.02em" })}
+  ${txt("1.7B · Qwen3-1.7B SFT", rEnd - 1, 57, 11, { mono: true, weight: 500, fill: C.muted, anchor: "end" })}
+  ${txt("Zero-shot local planner for files & Outlook · scored by real execution", rx, 78, 11.5, { fill: C.secondary })}
+  <line x1="${rx}" y1="92" x2="${rEnd - 1}" y2="92" stroke="${C.divider}"/>
+  ${rightBars}
+  <line x1="${rx}" y1="286" x2="${rEnd - 1}" y2="286" stroke="${C.divider}"/>
+  ${rightFoot}
+  <line x1="${rx}" y1="339" x2="${rEnd - 1}" y2="339" stroke="${C.divider}"/>
+  ${txt("Open-weight predecessor: porkr/Tofazzol-v2.1-1.5B (Apache 2.0)", rx, 355, 9.5, { mono: true, fill: C.dim })}
 </svg>`;
 }
 
-// ================================================================ LOADOUT PANEL
-function loadout() {
-  const W = 960;
+// ================================================================ STACK MATRIX
+function stackMatrix(C) {
+  const W = 960, H = 208;
   const cols = [
-    { title: "MODELS & TRAINING", items: ["PyTorch", "Transformers", "Seq2seq · T5", "Distillation", "MLX", "ONNX Runtime"] },
-    { title: "AGENTS & PRODUCT", items: ["JavaScript", "Electron", "Node.js", "Claude Agent SDK", "MCP", "Python"] },
-    { title: "INFRA & EVALUATION", items: ["AWS", "Cloudflare", "Linux", "Supabase · Postgres", "GPU fleets", "LLM-judge evals"] },
+    {
+      idx: "01",
+      title: "TRAINING & ALIGNMENT",
+      accent: C.blue,
+      items: [
+        "Scratch UL2 denoising pretraining",
+        "Asymmetric RoPE + SwiGLU graphs",
+        "On-policy DPO / SimPO & SWA soups",
+        "KL-regularized continual SFT",
+        "Custom BPE & activation steering",
+      ],
+    },
+    {
+      idx: "02",
+      title: "EVALUATION SCIENCE",
+      accent: C.emerald,
+      items: [
+        "Executed sandbox test harnesses",
+        "Position-swapped blind judging",
+        "SHA-256 & 12-gram leak firewalls",
+        "Sealed confirmation holdouts",
+        "Session-clustered bootstrap CIs",
+      ],
+    },
+    {
+      idx: "03",
+      title: "INFERENCE & KERNELS",
+      accent: C.blue,
+      items: [
+        "Apple MLX (upstream contributor)",
+        "ONNX Runtime (wf16 / INT8 parity)",
+        "PyTorch · torch.compile · Triton",
+        "vLLM & speculative decoding",
+        "Trie-constrained beam decoding",
+      ],
+    },
+    {
+      idx: "04",
+      title: "SYSTEMS & AGENTS",
+      accent: C.emerald,
+      items: [
+        "Rust · macOS XPC sandbox",
+        "TypeScript · Node.js · Electron",
+        "Parallel multi-agent loops",
+        "Model Context Protocol (MCP)",
+        "NVIDIA GB10 · Linux · Postgres",
+      ],
+    },
   ];
-  const colX = [28, 336, 644];
-  const colW = 288;
-  const chipH = 24, gap = 8, pad = 11, size = 12.5;
+
+  const colW = (W - 2) / 4;
   let body = "";
-  let maxY = 60;
   cols.forEach((col, i) => {
-    const x = colX[i];
-    body += `<rect x="${x}" y="24" width="4" height="12" fill="${C.amber}"/>`;
-    body += T("display", col.title, x + 12, 34, 10.5, { ls: 0.14, fill: C.amber });
-    body += `<path d="M${x} 46 H${x + colW}" stroke="${C.edge}"/>`;
-    let cx = x, cy = 60;
-    for (const item of col.items) {
-      const w = Math.ceil(textWidth(F.mono, item, size, 0.06) + pad * 2 + 4);
-      if (cx + w > x + colW) { cx = x; cy += chipH + gap; }
-      body += `<polygon points="${chamfer(cx + 0.5, cy + 0.5, w - 1, chipH - 1, { tl: 6, br: 6 })}" fill="${C.panel2}" stroke="${C.edge2}"/>`;
-      body += `<rect x="${cx + 5}" y="${cy + chipH / 2 - 2}" width="3" height="4" fill="${C.amber}" opacity="0.9"/>`;
-      body += T("mono", item, cx + pad + 3, cy + chipH / 2 + 4.5, size, { ls: 0.06, fill: C.soft });
-      cx += w + gap;
+    const x0 = 1 + i * colW;
+    const tx = x0 + 20;
+    if (i > 0) {
+      body += `<line x1="${x0}" y1="20" x2="${x0}" y2="${H - 20}" stroke="${C.divider}" stroke-width="1"/>`;
     }
-    maxY = Math.max(maxY, cy + chipH);
+    body += txt(`${col.idx} · ${col.title}`, tx, 34, 10, {
+      mono: true,
+      weight: 600,
+      fill: col.accent,
+      ls: "0.06em",
+    });
+    body += `<line x1="${tx}" y1="46" x2="${x0 + colW - 20}" y2="46" stroke="${C.divider}" stroke-width="1"/>`;
+    col.items.forEach((item, j) => {
+      const iy = 72 + j * 28;
+      body += `<circle cx="${tx + 3}" cy="${iy - 4}" r="2" fill="${col.accent}" opacity="0.85"/>`;
+      body += txt(item, tx + 13, iy, 11.2, { weight: 400, fill: C.secondary });
+    });
   });
-  const H = maxY + 40;
-  let dividers = "";
-  cols.forEach((_, i) => { if (i > 0) dividers += `<path d="M${colX[i] - 24} 20 V${H - 34}" stroke="${C.edge}"/>`; });
-  return `${HEAD(W, H, "Loadout", "Models and training: PyTorch, Transformers, seq2seq T5, distillation, MLX, ONNX Runtime. Agents and product: JavaScript, Electron, Node.js, Claude Agent SDK, MCP, Python. Infrastructure and evaluation: AWS, Cloudflare, Linux, Supabase and Postgres, GPU fleets, LLM-judge evaluations.")}
-  ${panelChrome(W, H)}
-  ${dividers}
+
+  return `${head(
+    W,
+    H,
+    "Technical Scope across Training, Evaluation, Inference, and Systems",
+    "Four-column technical overview: Training and Alignment, Evaluation Science, Inference and Kernels, and Systems and Agents."
+  )}
+  <defs>${baseStyle()}</defs>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="${C.card}" stroke="${C.border}" stroke-width="1"/>
   ${body}
-  <path d="M28 ${H - 26} H${W - 28}" stroke="${C.edge}"/>
-  ${T("mono", "LOADOUT  //  RESEARCH TO RELEASE  //  ONE OPERATOR", W - 28, H - 11, 8.5, { ls: 0.24, anchor: "end", fill: C.muted, attrs: `opacity="0.8"` })}
 </svg>`;
 }
 
-// ================================================================ FOOTER
-function footer() {
-  const W = 960, H = 52;
-  const msg = "END OF DOSSIER  //  VANCOUVER  ·  MODELS  ·  PRODUCTS  ·  INFRASTRUCTURE  ·  SUPPORT";
-  const size = 10.5, ls = 0.22;
-  const w = textWidth(F.mono, msg, size, ls);
-  const x0 = (W - w) / 2;
-  return `${HEAD(W, H, "End of dossier", "Vancouver: models, products, infrastructure, support.")}
-  <defs>${scanlinesDef("scan", 0.05)}</defs>
-  <polygon points="${chamfer(0.5, 0.5, W - 1, H - 1, { tl: 12, tr: 12, br: 12, bl: 12 })}" fill="${C.panel}" stroke="${C.edge2}"/>
-  <polygon points="${chamfer(0.5, 0.5, W - 1, H - 1, { tl: 12, tr: 12, br: 12, bl: 12 })}" fill="url(#scan)"/>
-  <g fill="${C.amber}"><rect x="24" y="22" width="5" height="8"/><rect x="33" y="22" width="5" height="8" opacity="0.6"/><rect x="42" y="22" width="5" height="8" opacity="0.3"/></g>
-  <g fill="${C.amber}"><rect x="${W - 29}" y="22" width="5" height="8"/><rect x="${W - 38}" y="22" width="5" height="8" opacity="0.6"/><rect x="${W - 47}" y="22" width="5" height="8" opacity="0.3"/></g>
-  ${T("mono", msg, x0, 30, size, { ls, fill: C.muted })}
-  <rect x="${(x0 + w + 6).toFixed(1)}" y="20" width="7" height="12" fill="${C.amber}"><animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect>
-</svg>`;
+// ================================================================ WRITE ALL
+for (const theme of Object.values(THEMES)) {
+  const suffix = `-${theme.name}.svg`;
+  writeSvg(path.join(OUT_DIR, `profile-header${suffix}`), hero(theme));
+  writeSvg(path.join(OUT_DIR, `models-overview${suffix}`), modelsOverview(theme));
+  writeSvg(path.join(OUT_DIR, `stack-matrix${suffix}`), stackMatrix(theme));
 }
-
-// ================================================================ write
-const files = {
-  "profile-header.svg": hero(),
-  "section-01-dossier.svg": section("01", "DOSSIER", "PERSONNEL FILE"),
-  "section-02-research.svg": section("02", "RESEARCH", "LATEST WORK  ·  TITLE-SFT FLAN"),
-  "section-03-operations.svg": section("03", "ACTIVE OPERATIONS", "SHIPPED END TO END"),
-  "section-04-upstream.svg": section("04", "UPSTREAM", "OPEN SOURCE"),
-  "section-05-loadout.svg": section("05", "LOADOUT", "TECHNICAL RANGE"),
-  "section-06-telemetry.svg": section("06", "TELEMETRY", "GITHUB ACTIVITY"),
-  "research.svg": research(),
-  "loadout.svg": loadout(),
-  "footer.svg": footer(),
-};
-for (const [name, svg] of Object.entries(files)) writeSvg(path.join(OUT_DIR, name), svg);
