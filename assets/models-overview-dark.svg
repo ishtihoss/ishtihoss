@@ -9,8 +9,8 @@
   <!-- Left Card: TabNamer-75M -->
   <rect x="1" y="1" width="471" height="366" rx="12" fill="#11161F" stroke="#253041" stroke-width="1"/>
   <text class="mono" x="25" y="31" font-size="9.5" font-weight="600" fill="#60A5FA" letter-spacing="0.06em">FROM-SCRATCH MODEL  ·  NOV 2026</text>
-  <rect x="254" y="17" width="195" height="21" rx="5" fill="#17253B" stroke="#26436C" stroke-width="1"/>
-  <text class="mono" x="351.5" y="31" font-size="9" font-weight="600" fill="#60A5FA" text-anchor="middle" letter-spacing="0.05em">PROPRIETARY · PORKICODER 3.0</text>
+  <rect x="260" y="17" width="189" height="21" rx="5" fill="#17253B" stroke="#26436C" stroke-width="1"/>
+  <text class="mono" x="354.5" y="31" font-size="9" font-weight="600" fill="#60A5FA" text-anchor="middle" letter-spacing="0.05em">APACHE 2.0 · PORKICODER 3.0</text>
   <text class="sans" x="25" y="58" font-size="20" font-weight="700" fill="#F1F5F9" letter-spacing="-0.02em">TabNamer-75M</text>
   <text class="mono" x="449" y="57" font-size="11" font-weight="500" fill="#8B9BB0" text-anchor="end">75.22M · random init</text>
   <text class="sans" x="25" y="78" font-size="11.5" fill="#CBD5E1">Asymmetric 10E/4D RoPE + SwiGLU · UL2 -&gt; SFT -&gt; SWA -&gt; Gentle DPO</text>
@@ -37,7 +37,7 @@
   <line x1="25" y1="286" x2="449" y2="286" stroke="#1E2736"/>
   <text class="mono" x="25" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">45.0 ms</text><text class="sans" x="25" y="327" font-size="10" fill="#8B9BB0">Apple Silicon p50</text><line x1="157" y1="296" x2="157" y2="330" stroke="#1E2736"/><text class="mono" x="169" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">172.8 MB</text><text class="sans" x="169" y="327" font-size="10" fill="#8B9BB0">-80 MB vs FLAN-T5</text><line x1="301" y1="296" x2="301" y2="330" stroke="#1E2736"/><text class="mono" x="313" y="311" font-size="13.5" font-weight="700" fill="#F1F5F9">4-in-1 pass</text><text class="sans" x="313" y="327" font-size="10" fill="#8B9BB0">title · intent · 576d</text>
   <line x1="25" y1="339" x2="449" y2="339" stroke="#1E2736"/>
-  <text class="mono" x="25" y="355" font-size="9.5" fill="#607086">Open-weight predecessor: porkr/porkicoder-tab-namer-77m (HF)</text>
+  <text class="mono" x="25" y="355" font-size="9.5" fill="#607086">Open weights: porkr/TabNamer-75M &amp; porkicoder-tab-namer-77m (HF)</text>
   <!-- Right Card: Tofazzol v3 -->
   <rect x="489" y="1" width="470" height="366" rx="12" fill="#11161F" stroke="#253041" stroke-width="1"/>
   <text class="mono" x="513" y="31" font-size="9.5" font-weight="600" fill="#34D399" letter-spacing="0.06em">SEMANTIC SEARCH PLANNER  ·  NOV 2026</text>

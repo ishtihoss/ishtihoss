@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 414" width="960" height="414" role="img" aria-labelledby="t d">
+  <title id="t">CodeExplainer-8Lang: 401.5M Pure-Scratch 8-Language Sparse MoE for Offline Code Explanation</title>
+  <desc id="d">Blind cal-100 benchmark and 2-thread Apple Silicon CPU latency comparison of CodeExplainer-8Lang (401.5M total, 129.0M active, trained 100% from random initialization, Apache-2.0) against Qwen2.5-Coder-1.5B, Qwen2.5-Coder-0.5B, and SmolLM2-135M.</desc>
+  <defs><style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+  </style></defs>
+  <rect x="1" y="1" width="958" height="412" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text class="mono" x="28" y="31" font-size="9.5" font-weight="600" fill="#047857" letter-spacing="0.06em">PURE-SCRATCH 8-LANGUAGE SPARSE MOE  ·  DEC 2026  ·  $0 CLOUD API SPEND</text>
+  <rect x="737" y="17" width="195" height="21" rx="5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <text class="mono" x="834.5" y="31" font-size="9" font-weight="600" fill="#047857" text-anchor="middle" letter-spacing="0.05em">APACHE 2.0 · HF + PORKICODER</text>
+  <text class="sans" x="28" y="58" font-size="21" font-weight="700" fill="#0F172A" letter-spacing="-0.02em">CodeExplainer-8Lang</text>
+  <text class="mono" x="932" y="57" font-size="11" font-weight="500" fill="#5B6B82" text-anchor="end">401.5M total · 129.0M active · random init</text>
+  <text class="sans" x="28" y="78" font-size="11.4" fill="#334155">Asymmetric 14E/6D Top-1 Language MoE + Space-Normalized Copy-Pointer · ~7.7B scratch tokens on local GB10 · 0% BPE splices</text>
+  <line x1="28" y1="94" x2="932" y2="94" stroke="#E2E8F0"/>
+  <rect x="28" y="109" width="11" height="11" rx="2.5" fill="#047857"/><text class="sans" x="45" y="118.5" font-size="10.2" font-weight="600" fill="#0F172A">CodeExplainer-8Lang (129M active, scratch)</text><rect x="278" y="109" width="11" height="11" rx="2.5" fill="#1D4ED8"/><text class="sans" x="295" y="118.5" font-size="10.2" font-weight="600" fill="#0F172A">8Lang + Confidence Gate (shipped app)</text><rect x="526" y="109" width="11" height="11" rx="2.5" fill="#94A3B8"/><text class="sans" x="543" y="118.5" font-size="10.2" font-weight="500" fill="#334155">Pretrained / Naive Export Baselines</text><line x1="756" y1="114.5" x2="772" y2="114.5" stroke="#047857" stroke-width="2" stroke-dasharray="3 2"/><text class="sans" x="778" y="118.5" font-size="10.2" font-weight="500" fill="#334155">120 ms IDE hover budget</text>
+  <line x1="28" y1="130" x2="932" y2="130" stroke="#E2E8F0"/>
+  <text class="mono" x="28" y="149" font-size="9.8" font-weight="600" fill="#5B6B82" letter-spacing="0.03em">2–3 WORD DOMAIN BADGE ACCURACY (BLIND CAL-100, N=100)</text><text class="sans" x="28" y="168" font-size="10.5" font-weight="600" fill="#0F172A">CodeExplainer-8Lang (0-shot)</text>
+  <rect x="184" y="159" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="159" width="116" height="10" rx="3" fill="#047857"/>
+  <text class="mono" x="346" y="168" font-size="10.5" font-weight="600" fill="#0F172A">76/100 (76%)</text><text class="sans" x="28" y="186" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-1.5B (2-shot)</text>
+  <rect x="184" y="177" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="177" width="108" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="346" y="186" font-size="10.5" font-weight="500" fill="#5B6B82">71/100 (71%)</text><text class="sans" x="28" y="204" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-0.5B (2-shot)</text>
+  <rect x="184" y="195" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="195" width="91" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="346" y="204" font-size="10.5" font-weight="500" fill="#5B6B82">60/100 (60%)</text><text class="sans" x="28" y="222" font-size="10.5" fill="#5B6B82">SmolLM2-135M (2-shot)</text>
+  <rect x="184" y="213" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="213" width="30" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="346" y="222" font-size="10.5" font-weight="500" fill="#5B6B82">20/100 (20%)</text><text class="mono" x="28" y="247" font-size="9.8" font-weight="600" fill="#5B6B82" letter-spacing="0.03em">FACTUALLY TRUE HOVER CARDS (0 HALLUCINATIONS, CAL-100)</text><text class="sans" x="28" y="266" font-size="10.5" font-weight="600" fill="#0F172A">8Lang + Confidence Gate</text>
+  <rect x="184" y="257" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="257" width="144" height="10" rx="3" fill="#1D4ED8"/>
+  <text class="mono" x="346" y="266" font-size="10.5" font-weight="600" fill="#0F172A">95/100 (5 err)</text><text class="sans" x="28" y="284" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-1.5B (1.54B)</text>
+  <rect x="184" y="275" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="275" width="116" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="346" y="284" font-size="10.5" font-weight="500" fill="#5B6B82">76/100 (24 err)</text><text class="sans" x="28" y="302" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-0.5B (494M)</text>
+  <rect x="184" y="293" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="293" width="100" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="346" y="302" font-size="10.5" font-weight="500" fill="#5B6B82">66/100 (34 err)</text><text class="sans" x="28" y="320" font-size="10.5" font-weight="600" fill="#0F172A">CodeExplainer-8Lang (Raw)</text>
+  <rect x="184" y="311" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="184" y="311" width="97" height="10" rx="3" fill="#047857"/>
+  <text class="mono" x="346" y="320" font-size="10.5" font-weight="600" fill="#0F172A">64/100 (ties 0.5B)</text>
+  <line x1="476" y1="140" x2="476" y2="328" stroke="#E2E8F0"/>
+  <text class="mono" x="496" y="149" font-size="9.8" font-weight="600" fill="#5B6B82" letter-spacing="0.03em">APPLE SILICON CPU LATENCY (2 THREADS, P50 — LOWER FASTER)</text><text class="sans" x="496" y="168" font-size="10.5" font-weight="600" fill="#0F172A">CodeExplainer-8Lang (Raw)</text>
+  <rect x="652" y="159" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="159" width="6" height="10" rx="3" fill="#047857"/>
+  <text class="mono" x="814" y="168" font-size="10.5" font-weight="600" fill="#0F172A">94.3 ms (1.0x)</text><text class="sans" x="496" y="186" font-size="10.5" font-weight="600" fill="#0F172A">8Lang + Confidence Gate</text>
+  <rect x="652" y="177" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="177" width="7" height="10" rx="3" fill="#1D4ED8"/>
+  <text class="mono" x="814" y="186" font-size="10.5" font-weight="600" fill="#0F172A">107.0 ms (1.1x)</text><text class="sans" x="496" y="204" font-size="10.5" fill="#5B6B82">SmolLM2-135M (30L dense)</text>
+  <rect x="652" y="195" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="195" width="36" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="814" y="204" font-size="10.5" font-weight="500" fill="#5B6B82">574.5 ms (6.1x)</text><text class="sans" x="496" y="222" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-0.5B (24L)</text>
+  <rect x="652" y="213" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="213" width="49" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="814" y="222" font-size="10.5" font-weight="500" fill="#5B6B82">766.8 ms (8.1x)</text><text class="sans" x="496" y="240" font-size="10.5" fill="#5B6B82">Qwen2.5-Coder-1.5B (28L)</text>
+  <rect x="652" y="231" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="231" width="143" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="814" y="240" font-size="10.5" font-weight="500" fill="#5B6B82">2,254 ms (23.9x)</text><line x1="660" y1="156" x2="660" y2="244" stroke="#047857" stroke-width="1.5" stroke-dasharray="3 2"/><text class="mono" x="496" y="265" font-size="9.8" font-weight="600" fill="#5B6B82" letter-spacing="0.03em">ON-DEVICE BUNDLE COMPACTION (DEDUP FP16 TRUNK + INT8 FFN)</text><text class="sans" x="496" y="284" font-size="10.5" font-weight="600" fill="#0F172A">8Lang (1 Active Lang RAM)</text>
+  <rect x="652" y="275" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="275" width="13" height="10" rx="3" fill="#047857"/>
+  <text class="mono" x="814" y="284" font-size="10.5" font-weight="600" fill="#0F172A">209.0 MiB</text><text class="sans" x="496" y="302" font-size="10.5" font-weight="600" fill="#0F172A">8Lang (All 8 Langs Disk)</text>
+  <rect x="652" y="293" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="293" width="41" height="10" rx="3" fill="#047857"/>
+  <text class="mono" x="814" y="302" font-size="10.5" font-weight="600" fill="#0F172A">645.7 MiB (-70%)</text><text class="sans" x="496" y="320" font-size="10.5" fill="#5B6B82">Naive 16-File wf16 Export</text>
+  <rect x="652" y="311" width="152" height="10" rx="3" fill="#E2E8F0"/>
+  <rect x="652" y="311" width="139" height="10" rx="3" fill="#94A3B8"/>
+  <text class="mono" x="814" y="320" font-size="10.5" font-weight="500" fill="#5B6B82">2,190.2 MiB</text>
+  <line x1="28" y1="338" x2="932" y2="338" stroke="#E2E8F0"/>
+  <text class="mono" x="28" y="367" font-size="13.5" font-weight="700" fill="#047857">76 / 100 Badges</text><text class="sans" x="28" y="386" font-size="10" fill="#5B6B82">Beats 12x-larger Qwen-1.5B (71/100)</text><line x1="244" y1="348" x2="244" y2="394" stroke="#E2E8F0"/><text class="mono" x="258" y="367" font-size="13.5" font-weight="700" fill="#0F172A">94.3 ms CPU p50</text><text class="sans" x="258" y="386" font-size="10" fill="#5B6B82">8.1x–23.9x faster than Qwen-0.5B/1.5B</text><line x1="474" y1="348" x2="474" y2="394" stroke="#E2E8F0"/><text class="mono" x="488" y="367" font-size="13.5" font-weight="700" fill="#0F172A">645.7 MiB ONNX</text><text class="sans" x="488" y="386" font-size="10" fill="#5B6B82">-70.4% bundle · 209.0 MiB active RAM</text><line x1="704" y1="348" x2="704" y2="394" stroke="#E2E8F0"/><text class="mono" x="718" y="367" font-size="13.5" font-weight="700" fill="#0F172A">Apache 2.0 Open</text><text class="sans" x="718" y="386" font-size="10" fill="#5B6B82">huggingface.co/porkr/CodeExplainer-8Lang</text>
+</svg>
