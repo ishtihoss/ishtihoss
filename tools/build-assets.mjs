@@ -14,24 +14,24 @@ function hero(C) {
   const W = 960, H = 244;
   const cells = [
     {
+      k: "BLACKWELL SYSTEMS",
+      v: "238.7 GB/s · 0.01 ms Swap",
+      s: "sm_121a FP8 · NVFP4 QAT · PorkiPi",
+    },
+    {
       k: "PURE-SCRATCH MODELS",
       v: "8Lang-401M · TabNamer-75M",
       s: "129M active MoE · 10E/4D dense",
     },
     {
-      k: "OPEN WEIGHTS (HF)",
-      v: "CodeExplainer · Tofazzol",
-      s: "Apache 2.0 · PyTorch & ONNX",
+      k: "OPEN WEIGHTS & PAPERS",
+      v: "7 HF Repos · 2 Papers",
+      s: "Apache 2.0 · WP-2026-12 / 12B",
     },
     {
-      k: "EMPIRICAL RESEARCH",
-      v: "18+ Published Studies",
-      s: "Sealed reserves · blind evals",
-    },
-    {
-      k: "SYSTEMS & UPSTREAM",
-      v: "Apple MLX · Local GB10 Lab",
-      s: "ONNX wf16/INT8 · Rust · Triton",
+      k: "SHIPPED & UPSTREAM",
+      v: "PorkiCoder · Shlexball · MLX",
+      s: "Forge Analytics & Systems Inc.",
     },
   ];
 
@@ -50,8 +50,8 @@ function hero(C) {
   return `${head(
     W,
     H,
-    "MD Ishtiaque Hossain — Applied AI Researcher and ML Systems Engineer",
-    "Designs, pretrains, and post-trains compact neural specialists (6.9M to 1.7B parameters) from scratch and open weights, evaluated on leak-firewalled executed benchmarks and deployed on-device in production software."
+    "MD Ishtiaque Hossain - Founder, Forge Analytics & Systems Inc.",
+    "Builds local-first AI developer tools, Blackwell sm_121a FP8/NVFP4 kernels, and scratch-trained compact models (6.9M to 1.7B parameters), evaluated on leak-firewalled executed benchmarks and deployed in production software."
   )}
   <defs>
     ${baseStyle()}
@@ -77,11 +77,11 @@ function hero(C) {
 
   <!-- Eyebrow -->
   <circle cx="37" cy="34" r="3.5" fill="${C.emerald}"/>
-  ${txt("APPLIED AI RESEARCH  ·  POST-TRAINING & ON-DEVICE INFERENCE", 48, 38, 10.5, {
+  ${txt("FOUNDER, FORGE ANALYTICS & SYSTEMS INC.  ·  AI SYSTEMS & BLACKWELL", 48, 38, 10.5, {
     mono: true,
     weight: 600,
     fill: C.blue,
-    ls: "0.07em",
+    ls: "0.06em",
   })}
   ${txt("VANCOUVER, BC  ·  ISHTI.DEV", W - 32, 38, 10.5, {
     mono: true,
@@ -96,14 +96,14 @@ function hero(C) {
 
   <!-- Thesis -->
   ${txt(
-    "Designs, pretrains, and post-trains compact neural specialists (6.9M–1.7B) from scratch and open weights —",
+    "Builds local-first AI developer tools, Blackwell sm_121a FP8/NVFP4 kernels, and scratch-trained models (6.9M-1.7B),",
     32,
     113,
     14,
     { weight: 400, fill: C.secondary }
   )}
   ${txt(
-    "evaluated on leak-firewalled, execution-grounded benchmarks and shipped end-to-end in local production software.",
+    "evaluated on leak-firewalled, execution-grounded benchmarks and shipped end-to-end in production software.",
     32,
     134,
     14,
@@ -620,11 +620,11 @@ function stackMatrix(C) {
       title: "INFERENCE & KERNELS",
       accent: C.blue,
       items: [
-        "Apple MLX (upstream contributor)",
+        "CUDA C++20 · Blackwell sm_121a FP8",
+        "NVFP4 QAT · 32-node DFlash-2 verify",
+        "KV-fork zero-pause compaction",
         "ONNX dedup FP16 + INT8 compaction",
-        "PyTorch · torch.compile · Triton",
-        "Copy-pointer & trie beam decode",
-        "vLLM & speculative decoding",
+        "Apple MLX (upstream contributor)",
       ],
     },
     {
@@ -632,9 +632,9 @@ function stackMatrix(C) {
       title: "SYSTEMS & AGENTS",
       accent: C.emerald,
       items: [
-        "Rust · macOS XPC sandbox",
+        "PorkiPi · PorkiCoder 3.0 · Shlexball",
+        "Rust · macOS XPC read-only sandbox",
         "TypeScript · Node.js · Electron",
-        "Parallel multi-agent loops",
         "Model Context Protocol (MCP)",
         "NVIDIA GB10 · Linux · Postgres",
       ],
